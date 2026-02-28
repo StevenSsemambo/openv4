@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>Open Shelf — Learn Without Limits</title>
+<meta name="theme-color" content="#0a2e1a"/>
+<link rel="manifest" href="manifest.json"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/main.css"/>
+<link rel="stylesheet" href="css/features.css"/>
+</head>
+<body data-dark="false">
+<div id="app">
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-book">📚</div>
+    <h1 class="splash-title">Open<span>Shelf</span></h1>
+    <p class="splash-tag">Learn Without Limits</p>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+    <p style="font-size:.65rem;color:rgba(255,255,255,0.55);margin-top:18px;letter-spacing:.5px">Powered by <strong style="color:rgba(255,255,255,0.8)">SEMATECH DEVELOPERS</strong></p>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="screen hidden">
+  <div class="ob-slides">
+    <div class="ob-slide active"><div class="ob-art"><div class="ob-ring r1"></div><div class="ob-ring r2"></div><div class="ob-emoji">📚</div></div><h2>Your Entire Curriculum,<br/><em>In Your Pocket</em></h2><p>UCE, UACE & KCSE — all subjects, all topics, fully offline. The most brilliant teacher, always available.</p></div>
+    <div class="ob-slide"><div class="ob-art"><div class="ob-ring r1"></div><div class="ob-ring r2"></div><div class="ob-emoji">🧠</div></div><h2>Student-to-Student<br/><em>Learning Network</em></h2><p>Connect with top students from high-performing schools. Find peers who excel in your weak areas.</p></div>
+    <div class="ob-slide"><div class="ob-art"><div class="ob-ring r1"></div><div class="ob-ring r2"></div><div class="ob-emoji">⚔️</div></div><h2>Active Learning,<br/><em>Not Passive Reading</em></h2><p>Quiz duels, challenges, timed exams. Learning that feels like a game you can't put down.</p></div>
+    <div class="ob-slide"><div class="ob-art"><div class="ob-ring r1"></div><div class="ob-ring r2"></div><div class="ob-emoji">🌍</div></div><h2>Bridge the Gap.<br/><em>Equalise Education.</em></h2><p>City school or village school — same quality education. No library needed. No expensive tutors.</p></div>
+  </div>
+  <div class="ob-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <div class="ob-actions">
+    <button id="obNext" class="btn-primary-full">Next →</button>
+    <button id="obSkip" class="btn-ghost-small">Skip intro</button>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="setup" class="screen hidden">
+  <div class="setup-wrap">
+    <div class="setup-header">
+      <div class="logo-sm">📚 Open<em>Shelf</em></div>
+      <h2>Set Up Your Profile</h2>
+      <p>Personalise your learning journey</p>
+    </div>
+    <form class="setup-form" onsubmit="return false">
+      <div class="field"><label>Your Name *</label><input id="setupName" type="text" placeholder="e.g. Amara Nakato" autocomplete="name"/></div>
+      <div class="field"><label>Curriculum *</label>
+        <select id="setupCountry"><option value="">Select curriculum...</option><option value="uganda_uce">Uganda — UCE (O-Level)</option><option value="uganda_uace">Uganda — UACE (A-Level)</option><option value="kenya_kcse">Kenya — KCSE</option><option value="nigeria_waec">Nigeria — WAEC</option></select>
+      </div>
+      <div class="field"><label>Year / Class *</label>
+        <select id="setupYear"><option value="">Select year...</option><option value="s1">S1 / Form 1</option><option value="s2">S2 / Form 2</option><option value="s3">S3 / Form 3</option><option value="s4">S4 / Form 4 (Exam Year)</option><option value="s5">S5 / Lower Sixth</option><option value="s6">S6 / Upper Sixth (Exam Year)</option></select>
+      </div>
+      <div class="field"><label>Your School (optional)</label><input id="setupSchool" type="text" placeholder="e.g. Makerere College School"/></div>
+      <div class="field"><label>Exam Date (optional)</label><input id="setupExamDate" type="date"/></div>
+      <button id="setupDone" class="btn-primary-full">Start Learning →</button>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="screen hidden">
+  <div id="offlineBanner" class="offline-banner">📶 Offline — all content still available!</div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="logo-sm">📚 Open<em>Shelf</em></div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="reminderBtn" title="Reminders">🔔</button>
+      <button class="icon-btn" id="emergencyBtn" title="Emergency Mode" style="background:#ff4444;border-color:#ff4444;color:#fff">🚨</button>
+      <button class="icon-btn" id="searchBtn" title="Search">🔍</button>
+      <div class="xp-pill">⚡<span id="xpCount">0</span></div>
+      <div class="avatar" id="avatarBtn">A</div>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+  <main id="pageContainer">
+
+    <!-- HOME -->
+    <div id="pageHome" class="page active">
+      <div class="home-hero">
+        <div><p class="greet-time" id="greetTime">Good morning,</p><h2 class="greet-name" id="heroName">Student</h2></div>
+        <div class="streak-badge" onclick="App.navigateTo('Progress')"><div class="streak-fire">🔥</div><div class="streak-num" id="streakCount">0</div><div class="streak-lbl">day streak</div></div>
+      </div>
+      <div id="examCountdownCard" class="section-card countdown-card hidden">
+        <div class="countdown-row"><div><h3>⏰ Exam Countdown</h3><p id="examLabel">Loading...</p></div><div class="countdown-days" id="countdownDays">--</div></div>
+        <div class="bar-track"><div class="bar-fill" id="countdownFill" style="width:0%"></div></div>
+      </div>
+      <div class="section-card mission-card">
+        <div class="card-header-row"><h3>🎯 Daily Missions</h3><span class="badge-gold">+150 XP today</span></div>
+        <div id="missionsContainer"></div>
+      </div>
+      <div class="section-card radar-card">
+        <div class="card-header-row"><div><h3>📡 Exam Radar</h3><p>Predicted high-probability topics</p></div><span class="badge-gold">AI</span></div>
+        <div id="radarItems"></div>
+      </div>
+      <div class="section-card challenge-card">
+        <div class="card-header-row"><h3>⚡ Daily Challenge</h3><span class="badge-gold">+50 XP</span></div>
+        <p id="challengeQuestion" class="challenge-q">Loading...</p>
+        <div id="challengeOptions" class="challenge-opts"></div>
+      </div>
+      <div class="section-label">📖 Continue Studying</div>
+      <div class="h-scroll" id="continueCards"></div>
+      <div class="section-label">📚 All Subjects</div>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+      <div class="section-label">📊 Quick Stats</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="statTopics">0</div><div class="stat-lbl">Topics Read</div></div>
+        <div class="stat-card"><div class="stat-num" id="statQuizzes">0</div><div class="stat-lbl">Quizzes Done</div></div>
+        <div class="stat-card"><div class="stat-num" id="statScore">0%</div><div class="stat-lbl">Avg Score</div></div>
+        <div class="stat-card"><div class="stat-num" id="statBadges">0</div><div class="stat-lbl">Badges</div></div>
+      </div>
+      <div class="section-label">🧠 Due for Revision</div>
+      <div id="homeSpacedRep" style="padding:0 16px 8px"></div>
+      <div class="section-label">💡 Performance Advice</div>
+      <div id="adviceList" style="padding:0 16px 24px"></div>
+    </div>
+
+    <!-- STUDY TOOLS -->
+    <div id="pageStudy" class="page">
+      <div class="page-head"><h2>Study Tools</h2><p>Your personal study lab</p></div>
+      <div class="tools-grid" id="toolsGrid"></div>
+      <div id="activeTool" class="hidden" style="padding:0 16px 20px"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="pageQuiz" class="page">
+      <div id="quizLanding">
+        <div class="page-head"><h2>Quiz Arena</h2><p>Test your knowledge</p></div>
+        <div class="section-label">Quick Modes</div>
+        <div class="quiz-grid" id="quizModes"></div>
+        <div class="section-label" style="margin-top:4px">📋 Timed Exam Simulations</div>
+        <div class="quiz-grid" id="timedGrid"></div>
+      </div>
+      <div id="quizActive" class="hidden">
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="quizFill"></div></div>
+        <div class="quiz-meta"><span id="quizCounter">Q1/10</span><span id="quizSubject">Biology</span><span id="quizTimer" class="timer-pill">⏱ 30s</span></div>
+        <div class="quiz-card"><p id="quizQuestion"></p><div id="quizOptions" class="quiz-opts"></div></div>
+        <button id="nextQBtn" class="btn-next-q hidden">Next Question →</button>
+      </div>
+      <div id="quizResult" class="hidden">
+        <div class="result-card">
+          <div id="resultEmoji" class="result-emoji">🎉</div>
+          <h2 id="resultTitle">Well Done!</h2>
+          <div id="resultScore" class="result-score">8/10</div>
+          <p id="resultMsg">You scored 80%</p>
+          <div id="resultBreakdown" class="result-breakdown"></div>
+          <button class="btn-primary-full" id="reviewBtn" style="margin-bottom:10px">📋 Review All Answers</button>
+          <button class="btn-outline-full" id="retryBtn">Try Again</button>
+        </div>
+      </div>
+      <div id="answerReview" class="hidden">
+        <div class="overlay-bar"><button class="back-btn" onclick="App.closeReview()">← Back</button><h3>Answer Review</h3></div>
+        <div id="reviewList" style="padding:16px"></div>
+      </div>
+    </div>
+
+    <!-- SOCIAL -->
+    <div id="pageSocial" class="page">
+      <div class="page-head"><h2>Social Hub</h2><p>Connect. Compete. Learn together.</p></div>
+      <div class="social-tabs" id="socialTabs">
+        <button class="s-tab active" data-tab="leaderboard">🏆 Ranks</button>
+        <button class="s-tab" data-tab="peers">🤝 Peers</button>
+        <button class="s-tab" data-tab="duels">⚔️ Duels</button>
+        <button class="s-tab" data-tab="groups">👥 Groups</button>
+        <button class="s-tab" data-tab="qa">💬 Q&amp;A</button>
+        <button class="s-tab" data-tab="upload">📤 Upload</button>
+      </div>
+      <div id="socialContent" style="padding:0 16px 20px"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="pageProgress" class="page">
+      <div class="progress-hero">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" width="110" height="110">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="10"/>
+            <circle id="ringFill" cx="60" cy="60" r="50" fill="none" stroke="var(--green3)" stroke-width="10" stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-center"><span id="overallPct">0%</span><small>overall</small></div>
+        </div>
+        <div class="pi-stats">
+          <div class="pi-item"><span id="piStreak">0</span><small>🔥 Streak</small></div>
+          <div class="pi-item"><span id="piPoints">0</span><small>⚡ XP</small></div>
+          <div class="pi-item"><span id="piLevel">1</span><small>🎖 Level</small></div>
+        </div>
+      </div>
+      <div id="levelCard" style="margin:0 16px 16px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span id="levelTitle" style="font-weight:700;font-size:.88rem;color:var(--ink)">Level 1 — Curious Learner</span>
+          <span id="levelXP" style="font-size:.75rem;color:var(--ink4)">0 / 500 XP</span>
+        </div>
+        <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div id="levelFill" style="height:100%;background:linear-gradient(90deg,var(--green),var(--green3));border-radius:4px;transition:width 1s;width:0%"></div></div>
+      </div>
+      <div class="section-label">Study Statistics</div>
+      <div id="studyStatsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px"></div>
+      <div class="section-label">Subject Mastery</div>
+      <div id="subjectProgress"></div>
+      <div class="section-label">🧠 Spaced Repetition Queue</div>
+      <div id="spacedRepProgress" style="padding:0 16px 10px"></div>
+      <div class="section-label">🎯 Weak Areas</div>
+      <div id="weakAreasList" style="padding:0 16px 10px"></div>
+      <div class="section-label">Badges</div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="pageProfile" class="page">
+      <div class="profile-hero">
+        <div id="profileAvatar" class="profile-av">A</div>
+        <h2 id="profileName">Student</h2>
+        <p id="profileCurric">UCE — Uganda</p>
+        <div class="level-pill">Level <span id="profileLevel">1</span> — <span id="profileLevelName">Curious Learner</span></div>
+        <div class="profile-stats">
+          <div class="ps-item"><span id="psStreak">0</span><small>Streak</small></div>
+          <div class="ps-item"><span id="psBadges">0</span><small>Badges</small></div>
+          <div class="ps-item"><span id="psTopics">0</span><small>Topics</small></div>
+          <div class="ps-item"><span id="psXP">0</span><small>XP</small></div>
+        </div>
+      </div>
+      <div class="profile-body">
+        <button class="share-btn" id="shareBtn">Share My Progress 🎉</button>
+        <div class="p-section">
+          <h3>⚙️ Settings</h3>
+          <div class="setting-row"><span>Dark Mode</span><label class="toggle"><input type="checkbox" id="darkToggle"/><span class="slider"></span></label></div>
+          <div class="setting-row"><span>Notifications</span><label class="toggle"><input type="checkbox" id="notifToggle" checked/><span class="slider"></span></label></div>
+          <div class="setting-row"><span>Sound Effects</span><label class="toggle"><input type="checkbox" id="soundToggle" checked/><span class="slider"></span></label></div>
+          <div class="setting-row"><span>Text Size</span><div style="display:flex;align-items:center;gap:8px"><button onclick="App.setTextSize(-1)" style="width:28px;height:28px;border:none;background:var(--border2);border-radius:8px;cursor:pointer;font-weight:700">A-</button><span id="textSizeLabel" style="font-size:.8rem;color:var(--ink4)">Medium</span><button onclick="App.setTextSize(1)" style="width:28px;height:28px;border:none;background:var(--border2);border-radius:8px;cursor:pointer;font-weight:700">A+</button></div></div>
+        </div>
+        <div class="p-section">
+          <h3>🏫 My School</h3>
+          <p id="schoolDisplay" style="font-size:.85rem;color:var(--ink4);margin-bottom:12px">Not set</p>
+          <div id="schoolEditArea" style="display:flex;gap:8px">
+            <input id="schoolInput" type="text" placeholder="Enter school name..." style="flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font-b);font-size:.85rem;background:var(--white);color:var(--ink);outline:none"/>
+            <button onclick="App.saveSchool()" class="btn-sm-primary">Save</button>
+          </div>
+        </div>
+        <div class="p-section">
+          <h3>👨‍👩‍👧 Parent Report</h3>
+          <p style="font-size:.82rem;color:var(--ink4);margin-bottom:12px">Share a progress report with your parent or guardian</p>
+          <button onclick="App.generateParentReport()" class="btn-outline-full">Generate Parent Report</button>
+          <div id="parentReport" class="hidden" style="margin-top:12px;background:var(--border2);border-radius:10px;padding:12px;font-size:.82rem;color:var(--ink3);line-height:1.6"></div>
+        </div>
+        <div class="p-section" style="border-color:#fdd">
+          <button id="logoutBtn" class="btn-danger-full">🚪 Log Out</button>
+        </div>
+        <div class="p-section" style="border-color:#fdd">
+          <button id="resetBtn" class="btn-danger-full">🗑️ Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /pageContainer -->
+
+  <!-- SUBJECT OVERLAY -->
+  <div id="subjectOverlay" class="full-overlay hidden">
+    <div class="ov-header">
+      <button id="subjectBack" class="back-btn">← Back</button>
+      <h2 id="subjectTitle">Biology</h2>
+      <button id="subjectQuizBtn" class="icon-btn">🧪</button>
+    </div>
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-tab="notes">📝 Notes</button>
+      <button class="sub-tab" data-tab="pastpapers">📄 Past Papers</button>
+      <button class="sub-tab" data-tab="formulas">🔢 Formulas</button>
+      <button class="sub-tab" data-tab="examtips">💡 Exam Tips</button>
+      <button class="sub-tab" data-tab="summaries">📌 Summary</button>
+    </div>
+    <div id="subjectContent" style="padding:16px"></div>
+  </div>
+
+  <!-- TOPIC READER -->
+  <div id="topicReader" class="full-overlay hidden">
+    <div class="ov-header">
+      <button id="readerBack" class="back-btn">← Back</button>
+      <h2 id="readerTitle">Topic</h2>
+      <button id="readerBookmark" class="icon-btn">📌</button>
+    </div>
+    <div id="readerBody" style="padding:16px"></div>
+    <div class="reader-footer">
+      <button id="readerPrev" class="btn-outline-sm">← Prev</button>
+      <button id="readerQuiz" class="btn-sm-green">🧪 Quiz This</button>
+      <button id="readerNext" class="btn-primary-sm">Next →</button>
+    </div>
+  </div>
+
+  <!-- PAST PAPER -->
+  <div id="pastPaperOverlay" class="full-overlay hidden">
+    <div class="ov-header">
+      <button onclick="App.closePastPaper()" class="back-btn">← Exit</button>
+      <h2 id="ppTitle">Past Paper</h2>
+      <span id="ppTimer" class="timer-pill">2:30:00</span>
+    </div>
+    <div id="ppContent" style="padding:16px"></div>
+  </div>
+
+  <!-- EMERGENCY MODE -->
+  <div id="emergencyOverlay" class="full-overlay hidden" style="background:var(--forest)">
+    <div style="background:rgba(255,50,50,.15);padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+      <h2 style="color:#fff;font-size:1rem">🚨 Emergency Revision Mode</h2>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span id="emDaysLeft" style="background:#ff4444;color:#fff;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:700">7 DAYS</span>
+        <button onclick="document.getElementById('emergencyOverlay').classList.add('hidden')" style="background:rgba(255,255,255,.12);border:none;color:#fff;width:28px;height:28px;border-radius:8px;cursor:pointer">✕</button>
+      </div>
+    </div>
+    <div id="emContent" style="padding:16px"></div>
+  </div>
+
+  <!-- POST QUESTION OVERLAY -->
+  <div id="postQOverlay" class="full-overlay hidden">
+    <div class="ov-header"><button onclick="App.closePostQ()" class="back-btn">← Back</button><h2>Ask a Question</h2></div>
+    <div style="padding:16px">
+      <div class="field" style="margin-bottom:12px"><label>Subject</label>
+        <select id="qaSubjectSel"><option value="biology">🧬 Biology</option><option value="mathematics">📐 Mathematics</option><option value="chemistry">⚗️ Chemistry</option><option value="physics">⚡ Physics</option></select>
+      </div>
+      <div class="field" style="margin-bottom:16px"><label>Your Question</label>
+        <textarea id="qaText" placeholder="What do you want to know? Be specific..." style="width:100%;min-height:120px;padding:12px;border:2px solid var(--border);border-radius:10px;font-family:var(--font-b);font-size:.9rem;resize:none;outline:none;background:var(--white);color:var(--ink)"></textarea>
+      </div>
+      <button onclick="App.submitQuestion()" class="btn-primary-full">Post to Community</button>
+    </div>
+  </div>
+
+  <!-- REMINDERS OVERLAY -->
+  <div id="remindersOverlay" class="full-overlay hidden">
+    <div class="ov-header"><button onclick="App.closeReminders()" class="back-btn">← Back</button><h2>🔔 Reminders</h2></div>
+    <div style="padding:16px">
+      <div class="p-section" style="margin-bottom:14px">
+        <h3 style="margin-bottom:12px">Set New Reminder</h3>
+        <div class="field" style="margin-bottom:10px"><label>Title</label><input id="remTitle" type="text" placeholder="e.g. Revise Cell Biology"/></div>
+        <div class="field" style="margin-bottom:10px"><label>Date & Time</label><input id="remDateTime" type="datetime-local"/></div>
+        <div class="field" style="margin-bottom:12px"><label>Type</label>
+          <select id="remType"><option value="study">📖 Study Session</option><option value="quiz">🧪 Quiz Practice</option><option value="revision">🔄 Spaced Revision</option><option value="exam">📋 Exam Prep</option></select>
+        </div>
+        <button onclick="App.saveReminder()" class="btn-primary-full">Set Reminder</button>
+      </div>
+      <div class="section-label" style="padding-left:0">Upcoming</div>
+      <div id="remindersList"></div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION -->
+  <div id="celebOverlay" class="celeb-overlay hidden">
+    <div class="celeb-box">
+      <div id="confetti" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+      <div id="celebEmoji" style="font-size:3.5rem;margin-bottom:12px">🎉</div>
+      <h2 id="celebTitle" style="font-family:var(--font-h);font-size:1.8rem;color:var(--ink);margin-bottom:8px">Amazing!</h2>
+      <p id="celebMsg" style="color:var(--ink4);margin-bottom:22px">You earned a badge!</p>
+      <button onclick="App.closeCelebration()" class="btn-primary-full">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div id="searchOverlay" class="search-ov hidden">
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="Search topics, subjects, students..." autocomplete="off"/>
+      <button id="searchClose">✕</button>
+    </div>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="Home"><span class="nav-ico">🏠</span><span class="nav-lbl">Home</span></button>
+    <button class="nav-item" data-page="Study"><span class="nav-ico">🛠</span><span class="nav-lbl">Tools</span></button>
+    <button class="nav-item" data-page="Quiz"><span class="nav-ico">🧪</span><span class="nav-lbl">Quiz</span></button>
+    <button class="nav-item" data-page="Social"><span class="nav-ico">👥</span><span class="nav-lbl">Social</span></button>
+    <button class="nav-item" data-page="Progress"><span class="nav-ico">📊</span><span class="nav-lbl">Progress</span></button>
+    <button class="nav-item" data-page="Profile"><span class="nav-ico">👤</span><span class="nav-lbl">Profile</span></button>
+  </nav>
+
+</div><!-- /mainApp -->
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<!-- SEMATECH Footer (shown on landing/about) -->
+<div id="sematechFooter" style="display:none;background:#111;color:rgba(255,255,255,0.5);text-align:center;padding:24px 16px;font-size:.72rem;line-height:1.8">
+  <div style="font-size:1.1rem;margin-bottom:4px">📚 <strong style="color:#fff">Open Shelf</strong></div>
+  <div>Learn Without Limits · Free for every student in Africa</div>
+  <div style="margin:8px 0;color:rgba(255,255,255,0.25)">────────────────</div>
+  <div>Built &amp; Designed by</div>
+  <div style="color:#4ade80;font-weight:700;font-size:.85rem;letter-spacing:1px;margin:2px 0">SEMATECH DEVELOPERS</div>
+  <div>Kampala, Uganda 🇺🇬</div>
+  <div style="margin-top:8px;font-size:.65rem;color:rgba(255,255,255,0.3)">© 2025 Open Shelf · All rights reserved</div>
+</div>
+<script src="data/content.js"></script>
+<script src="js/app.js"></script>
+<script src="js/features.js"></script>
+<script src="js/social.js"></script>
+</body>
+</html>
